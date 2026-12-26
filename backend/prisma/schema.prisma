@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlantStatus {
+  SEHAT
+  PERLU_DISIRAM
+  PERLU_PERAWATAN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  plants    Plant[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Plant {
+  id            Int         @id @default(autoincrement())
+  name          String
+  scientific    String?
+  category      String
+  location      String
+  wateringDays  Int
+  lastWatered   DateTime?
+  status        PlantStatus @default(SEHAT)
+  notes         String?
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}

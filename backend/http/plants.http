@@ -1,0 +1,102 @@
+
+@baseUrl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoiZGVtb0BrZWJ1bnJ1YW5nLmNvbSIsImlhdCI6MTc5ODI4Mzc4MiwiZXhwIjoxNzk4Mjg3MzgyfQ.ywVQrUAOsSJIkgIIIxz_BQAS4ps86KxbyvlhBrmxv7U
+
+### 1. Register akun
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo KebunRuang",
+  "email": "demo@kebunruang.com",
+  "password": "KebunRuang123!"
+}
+
+### 2. Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@kebunruang.com",
+  "password": "KebunRuang123!"
+}
+
+### 3. GET semua tanaman
+GET {{baseUrl}}/plants
+Authorization: Bearer {{token}}
+
+### 4. GET statistik tanaman
+GET {{baseUrl}}/plants/stats
+Authorization: Bearer {{token}}
+
+### 5. POST tambah tanaman
+POST {{baseUrl}}/plants
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Monstera",
+  "scientific": "Monstera deliciosa",
+  "category": "Tanaman Hias",
+  "location": "Ruang Tamu",
+  "wateringDays": 5,
+  "status": "SEHAT",
+  "notes": "Letakkan di tempat dengan cahaya tidak langsung."
+}
+
+### 6. PATCH ubah tanaman
+PATCH {{baseUrl}}/plants/9
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Monstera Updated"
+}
+
+### 7. DELETE tanaman
+DELETE {{baseUrl}}/plants/9
+Authorization: Bearer {{token}}
+
+### TUGAS 11 - REGISTER
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Andini Demo",
+  "email": "andini.tugas11@kebunruang.com",
+  "password": "KebunRuang123!"
+}
+
+### TUGAS 11 - LOGIN
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "andini.tugas11@kebunruang.com",
+  "password": "KebunRuang123!"
+}
+
+### TUGAS 11 - LOGIN UNTUK MENDAPATKAN TOKEN
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "andini.tugas11@kebunruang.com",
+  "password": "KebunRuang123!"
+}
+
+### TUGAS 11 - AKSES TANAMAN TANPA TOKEN
+GET http://localhost:3000/api/plants
+
+### LOGIN TUGAS 11
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "andini.tugas11@kebunruang.com",
+  "password": "KebunRuang123!"
+}
+
+### AKSES TANAMAN DENGAN TOKEN TERBARU
+GET http://localhost:3000/api/plants
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjQsImVtYWlsIjoiYW5kaW5pLnR1Z2FzMTFAa2VidW5ydWFuZy5jb20iLCJpYXQiOjE3OTgyODkxNTUsImV4cCI6MTc5ODI5Mjc1NX0.sySCmsm64FeUFd3D4pGys73tMO-DKKh6g4563Drp3Q8
